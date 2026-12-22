@@ -16,7 +16,6 @@ function populateStorage() {
     );
     myLibrary.push(book1);
     myLibrary.push(book2);
-    render();
   }
 }
 
@@ -25,30 +24,38 @@ const author = document.getElementById("author");
 const pages = document.getElementById("pages");
 const check = document.getElementById("check");
 
+const bookForm = document.getElementById("bookForm");
+
+bookForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  addBook();
+});
+
 //check the right input from forms and if its ok -> add the new book (object in array)
 //via Book function and start render function
 function addBook() {
-  if (
-    title.value == null ||
-    title.value == "" ||
-    author.value == null ||
-    author.value == "" ||
-    pages.value == null ||
-    pages.value == "" ||
-    Number(pages.value) <= 0
-  ) {
-    alert("Please fill all fields!");
-    return false;
-  } else {
-    let book = new Book(title.value, author.value, pages.value, check.checked);
-    myLibrary.push(book);
-    render();
+  const bookTitle = title.value.trim();
+  const bookAuthor = author.value.trim();
+  const bookPages = Number(pages.value);
 
-    title.value = "";
-    author.value = "";
-    pages.value = "";
-    check.checked = false;
+  if (
+    bookTitle === "" ||
+    bookAuthor === "" ||
+    pages.value === "" ||
+    !Number.isInteger(bookPages) ||
+    bookPages < 1 ||
+    bookPages > 40000
+  ) {
+    alert("Please enter valid book details");
+    return;
   }
+
+  const book = new Book(bookTitle, bookAuthor, bookPages, check.checked);
+
+  myLibrary.push(book);
+  render();
+
+  bookForm.reset();
 }
 
 function Book(title, author, pages, check) {
