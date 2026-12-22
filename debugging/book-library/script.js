@@ -60,11 +60,11 @@ function addBook() {
   bookForm.reset();
 }
 
-function Book(title, author, pages, hasBeenRead) {
+function Book(title, author, pages, isRead) {
   this.title = title;
   this.author = author;
   this.pages = pages;
-  this.hasBeenRead = hasBeenRead;
+  this.isRead = isRead;
 }
 
 function render() {
@@ -91,10 +91,10 @@ function render() {
     changeButton.className = "btn btn-success";
     wasReadCell.appendChild(changeButton);
 
-    changeButton.textContent = myLibrary[i].hasBeenRead ? "Yes" : "No";
+    changeButton.textContent = myLibrary[i].isRead ? "Yes" : "No";
 
     changeButton.addEventListener("click", function () {
-      myLibrary[i].hasBeenRead = !myLibrary[i].hasBeenRead;
+      myLibrary[i].isRead = !myLibrary[i].isRead;
       render();
     });
 
