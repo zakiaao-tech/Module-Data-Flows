@@ -1,9 +1,11 @@
 let myLibrary = [];
 
-window.addEventListener("load", function (e) {
+function setup() {
   populateStorage();
   render();
-});
+}
+
+window.addEventListener("load", setup);
 
 function populateStorage() {
   if (myLibrary.length === 0) {
